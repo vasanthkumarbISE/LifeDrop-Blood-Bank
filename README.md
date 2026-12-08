@@ -119,14 +119,22 @@ Wait until Spring Boot starts successfully. Keep the terminal running.
 
 ### Step 3: Open the Application
 
-Open your browser and visit:
+#### Live application
 
-- Home: http://localhost:8080/
-- Register Donor: http://localhost:8080/register
-- Donors: http://localhost:8080/donors
-- About: http://localhost:8080/about
+- [Home](https://lifedrop-blood-bank-production.up.railway.app/)
+- [Register Donor](https://lifedrop-blood-bank-production.up.railway.app/register)
+- [Admin Login](https://lifedrop-blood-bank-production.up.railway.app/login)
 
-These URLs depend on the routes implemented in your controllers.
+After signing in, use the admin-only pages:
+
+- [Donors](https://lifedrop-blood-bank-production.up.railway.app/donors)
+- [Blood Groups](https://lifedrop-blood-bank-production.up.railway.app/blood-groups)
+- [Blood Stock](https://lifedrop-blood-bank-production.up.railway.app/blood-stock)
+- [Dashboard](https://lifedrop-blood-bank-production.up.railway.app/dashboard)
+- [About](https://lifedrop-blood-bank-production.up.railway.app/about)
+- [Contact](https://lifedrop-blood-bank-production.up.railway.app/contact)
+
+The admin-only pages redirect to Admin Login if you are not signed in. To open a local instance instead, visit `http://localhost:8080/` after starting the application.
 
 ### Step 4: Stop the Application
 
