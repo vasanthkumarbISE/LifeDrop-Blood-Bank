@@ -1,137 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeDrop - Blood Stock</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f6fa;
-            text-align: center;
-            padding: 30px;
-        }
-
-        h1 {
-            color: #c62828;
-        }
-
-        table {
-            width: 90%;
-            max-width: 650px;
-            margin: 25px auto;
-            border-collapse: collapse;
-            background: white;
-        }
-
-        th, td {
-            padding: 15px;
-            border: 1px solid #ddd;
-        }
-
-        th {
-            background: #c62828;
-            color: white;
-        }
-
-        tr:nth-child(even) {
-            background: #fff0f0;
-        }
-
-        a {
-            color: #c62828;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        input, select, button {
-            padding: 10px;
-            margin: 5px;
-        }
-
-        button {
-            background: #c62828;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        .message {
-            color: #c62828;
-            font-weight: bold;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f3">
+    <title>Blood Stock | LifeDrop</title>
+    <link rel="stylesheet" th:href="@{/css/lifedrop.css}">
 </head>
 <body>
-    <h1>LifeDrop Blood Stock</h1>
-    <p>Available units by blood group</p>
+<header class="site-header">
+    <div class="topbar">
+        <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">♥</span><span>Life<span class="logo-light">Drop</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/register">Become a donor</a>
+            <a class="nav-link" href="/donors">Find donors</a>
+            <a class="nav-link" href="/blood-groups">Blood groups</a>
+            <a class="nav-link active" href="/blood-stock">Blood stock</a>
+            <a class="nav-link" href="/dashboard">Dashboard</a>
+        </nav>
+    </div>
+</header>
 
-    <p class="message" th:if="${message}" th:text="${message}"></p>
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> INVENTORY OVERVIEW</span>
+        <h1>Blood stock, at a glance.</h1>
+        <p>Review recorded units and update inventory. Availability can change; confirm current stock directly with the blood bank.</p>
+    </div>
+</section>
 
-    <h3>Update Blood Stock</h3>
+<main class="page-main">
+    <p class="status-message success" role="status" th:if="${message}" th:text="${message}"></p>
 
-    <form action="/blood-stock/update" method="post">
-        <select name="bloodGroup" required>
-            <option value="">Select Blood Group</option>
-            <option th:each="item : ${stock}"
-                    th:value="${item.bloodGroup}"
-                    th:text="${item.bloodGroup}">
-            </option>
-        </select>
+    <section class="card">
+        <div class="table-heading">
+            <div>
+                <h2>Current inventory</h2>
+                <p>Recorded units by blood group</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Blood group</th><th>Units available</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="item : ${stock}">
+                    <td><span class="blood-badge" th:text="${item.bloodGroup}">A+</span></td>
+                    <td th:text="${item.unitsAvailable}">0</td>
+                    <td>
+                        <span class="stock-status stock-empty" th:if="${item.unitsAvailable == 0}">Out of stock</span>
+                        <span class="stock-status stock-low" th:if="${item.unitsAvailable > 0 and item.unitsAvailable <= 5}">Low stock</span>
+                        <span class="stock-status stock-available" th:if="${item.unitsAvailable > 5}">Available</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(stock)}"><td colspan="3" class="empty-state">No blood-stock records found.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-        <input type="number"
-               name="unitsAvailable"
-               min="0"
-               step="1"
-               placeholder="Enter units"
-               required>
+    <section class="card">
+        <h2>Update blood stock</h2>
+        <p class="subtitle">Choose a blood group and enter the latest recorded units.</p>
+        <form action="/blood-stock/update" method="post" class="search-grid">
+            <div>
+                <label for="stockGroup">Blood group</label>
+                <select id="stockGroup" name="bloodGroup" required>
+                    <option value="">Select blood group</option>
+                    <option th:each="item : ${stock}" th:value="${item.bloodGroup}" th:text="${item.bloodGroup}"></option>
+                </select>
+            </div>
+            <div>
+                <label for="units">Units available</label>
+                <input id="units" type="number" name="unitsAvailable" min="0" step="1" placeholder="Enter units" required>
+            </div>
+            <div class="form-field-full">
+                <button class="btn" type="submit">Save inventory update <span aria-hidden="true">↗</span></button>
+            </div>
+        </form>
+    </section>
+</main>
 
-        <button type="submit">Update Stock</button>
-    </form>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Blood Group</th>
-                <th>Units Available</th>
-            </tr>
-        </thead>
-       
-<thead>
-    <tr>
-        <th>Blood Group</th>
-        <th>Units Available</th>
-        <th>Stock Status</th>
-    </tr>
-</thead>
-<tbody>
-    <tr th:each="item : ${stock}">
-        <td th:text="${item.bloodGroup}">A+</td>
-
-        <td th:text="${item.unitsAvailable}">0</td>
-
-        <td>
-            <span th:if="${item.unitsAvailable == 0}"
-                  style="color: red; font-weight: bold;">
-                Out of Stock
-            </span>
-
-            <span th:if="${item.unitsAvailable > 0 and item.unitsAvailable <= 5}"
-                  style="color: orange; font-weight: bold;">
-                Low Stock
-            </span>
-
-            <span th:if="${item.unitsAvailable > 5}"
-                  style="color: green; font-weight: bold;">
-                Available
-            </span>
-        </td>
-    </tr>
-</tbody>
-
-    </table>
-
-    <p><a href="/">Back to Home</a></p>
+<footer class="site-footer">
+    <a class="logo footer-logo" href="/"><span class="logo-mark">♥</span><span>Life<span class="logo-light">Drop</span></span></a>
+    <p>Connecting people through the power of giving.</p>
+    <span class="footer-copy">© 2026 LifeDrop</span>
+</footer>
 </body>
 </html>

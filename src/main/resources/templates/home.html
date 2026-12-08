@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f3">
+    <meta name="description" content="Find blood donors, explore blood availability, and join the LifeDrop donor community.">
+    <title>LifeDrop | Every drop connects lives</title>
+    <link rel="stylesheet" th:href="@{/css/lifedrop.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="topbar">
+        <a class="logo" href="/" aria-label="LifeDrop home">
+            <span class="logo-mark" aria-hidden="true">♥</span>
+            <span>Life<span class="logo-light">Drop</span></span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a class="nav-link active" href="/">Home</a>
+            <a class="nav-link" href="/register">Become a donor</a>
+            <a class="nav-link" href="/donors">Find donors</a>
+            <a class="nav-link" href="/blood-groups">Blood groups</a>
+            <a class="nav-link" href="/blood-stock">Blood stock</a>
+            <a class="nav-link" href="/dashboard">Dashboard</a>
+            <a class="nav-link" href="/about">About</a>
+            <a class="nav-link" href="/contact">Contact</a>
+            <a class="nav-cta" th:if="${isAdmin}" href="/logout">Sign out</a>
+            <a class="nav-cta" th:unless="${isAdmin}" href="/login">Admin login</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="home-hero">
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+        <div class="home-hero-inner">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> A COMMUNITY THAT SHOWS UP</div>
+                <h1>One small act.<br><span>A lifetime of hope.</span></h1>
+                <p class="hero-description">
+                    The right donor can make all the difference. Connect with your community,
+                    find potential donors, and help make every drop count.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="/register">Join as a donor <span aria-hidden="true">↗</span></a>
+                    <a class="button button-quiet" href="/donors">Explore donors <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="hero-note">
+                    <span class="note-icon" aria-hidden="true">✦</span>
+                    <span>Every donor helps build a stronger, more caring community.</span>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-label="Illustration of blood groups and a heart">
+                <div class="orbit orbit-outer"></div>
+                <div class="orbit orbit-inner"></div>
+                <div class="blood-chip chip-a">A<span>+</span></div>
+                <div class="blood-chip chip-b">B<span>−</span></div>
+                <div class="blood-chip chip-o">O<span>+</span></div>
+                <div class="blood-chip chip-ab">AB<span>+</span></div>
+                <div class="heart-card">
+                    <div class="heart-symbol" aria-hidden="true">♥</div>
+                    <span class="heart-caption">Give hope.<br>Share life.</span>
+                </div>
+                <div class="floating-note">
+                    <span class="pulse-icon" aria-hidden="true">✳</span>
+                    <span><strong>Every drop</strong><small>makes a difference</small></span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bottom-line" aria-hidden="true"></div>
+    </section>
+
+    <section class="promise-strip" aria-label="LifeDrop commitments">
+        <div class="promise-item"><span class="promise-icon">01</span><span>Find a donor</span></div>
+        <div class="promise-divider" aria-hidden="true"></div>
+        <div class="promise-item"><span class="promise-icon">02</span><span>Give with care</span></div>
+        <div class="promise-divider" aria-hidden="true"></div>
+        <div class="promise-item"><span class="promise-icon">03</span><span>Help your community</span></div>
+    </section>
+
+    <section class="home-section">
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">HERE WHEN IT MATTERS</p>
+                <h2>Make your next step count.</h2>
+            </div>
+            <p class="section-intro">Whether you want to donate or find support, LifeDrop helps you get started.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card feature-card-primary">
+                <div class="feature-topline"><span class="feature-icon">♥</span><span class="feature-number">01 / DONATE</span></div>
+                <h3>Become someone’s hope.</h3>
+                <p>Register as a donor and make it easier for your community to find potential support.</p>
+                <a class="feature-link" href="/register">Register as a donor <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="feature-card">
+                <div class="feature-topline"><span class="feature-icon feature-icon-light">⌕</span><span class="feature-number">02 / CONNECT</span></div>
+                <h3>Find a potential donor.</h3>
+                <p>Explore the donor directory and search by blood group or city.</p>
+                <a class="feature-link" href="/donors">Browse the directory <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="feature-card">
+                <div class="feature-topline"><span class="feature-icon feature-icon-light">✳</span><span class="feature-number">03 / DISCOVER</span></div>
+                <h3>Know your blood groups.</h3>
+                <p>Explore the eight main blood groups and find the information you need.</p>
+                <a class="feature-link" href="/blood-groups">Explore blood groups <span aria-hidden="true">↗</span></a>
+            </article>
+        </div>
+        <p class="medical-note"><span aria-hidden="true">ⓘ</span> LifeDrop helps organize donor information. For urgent needs, contact a hospital or authorized blood bank.</p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="logo footer-logo" href="/"><span class="logo-mark">♥</span><span>Life<span class="logo-light">Drop</span></span></a>
+    <p>Connecting people through the power of giving.</p>
+    <span class="footer-copy">© 2026 LifeDrop</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f3">
+    <title>Become a Donor | LifeDrop</title>
+    <link rel="stylesheet" th:href="@{/css/lifedrop.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="topbar">
+        <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">♥</span><span>Life<span class="logo-light">Drop</span></span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link active" href="/register">Become a donor</a>
+            <a class="nav-link" href="/donors">Find donors</a>
+            <a class="nav-link" href="/blood-groups">Blood groups</a>
+            <a class="nav-link" href="/blood-stock">Blood stock</a>
+            <a class="nav-cta" href="/login">Admin login</a>
+        </nav>
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> BE THERE FOR SOMEONE</span>
+        <h1>Your kindness can travel far.</h1>
+        <p>Join the LifeDrop community by sharing a few details. Your information helps people find potential donors nearby.</p>
+    </div>
+</section>
+
+<main class="page-main register-layout">
+    <aside class="register-aside">
+        <div class="aside-mark" aria-hidden="true">♥</div>
+        <h2>One registration.<br>More possibilities.</h2>
+        <p>Help make it easier for your community to find potential blood donors when they need support.</p>
+        <ul>
+            <li>Share your blood group and city</li>
+            <li>Help connect people in your community</li>
+            <li>Keep your details accurate and current</li>
+        </ul>
+    </aside>
+
+    <section class="card">
+        <h2>Donor details</h2>
+        <p class="subtitle">Fields marked as required must be completed.</p>
+        <form id="donorForm" class="register-form">
+            <div>
+                <label for="name">Full name</label>
+                <input id="name" type="text" name="name" autocomplete="name" placeholder="e.g. Alex Morgan" required>
+            </div>
+            <div>
+                <label for="age">Age</label>
+                <input id="age" type="number" name="age" min="18" max="100" inputmode="numeric" placeholder="18 or older" required>
+            </div>
+            <div>
+                <label for="bloodGroup">Blood group</label>
+                <select id="bloodGroup" name="bloodGroup" required>
+                    <option value="">Select blood group</option>
+                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                </select>
+            </div>
+            <div>
+                <label for="phone">Phone number</label>
+                <input id="phone" type="tel" name="phone" autocomplete="tel" placeholder="Enter your phone number" required>
+            </div>
+            <div class="form-field-full">
+                <label for="city">City</label>
+                <input id="city" type="text" name="city" autocomplete="address-level2" placeholder="e.g. Bengaluru" required>
+            </div>
+            <div class="form-field-full">
+                <button class="btn" type="submit">Register as a donor <span aria-hidden="true">↗</span></button>
+                <p id="formMessage" class="status-message" role="status" aria-live="polite"></p>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="logo footer-logo" href="/"><span class="logo-mark">♥</span><span>Life<span class="logo-light">Drop</span></span></a>
+    <p>Connecting people through the power of giving.</p>
+    <span class="footer-copy">© 2026 LifeDrop</span>
+</footer>
+
+<script>
+    const form = document.getElementById("donorForm");
+    const message = document.getElementById("formMessage");
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        message.className = "status-message";
+        message.textContent = "";
+
+        const donor = {
+            name: form.elements["name"].value.trim(),
+            age: Number(form.elements["age"].value),
+            bloodGroup: form.elements["bloodGroup"].value,
+            phone: form.elements["phone"].value.trim(),
+            city: form.elements["city"].value.trim()
+        };
+
+        try {
+            const response = await fetch("/api/donors", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(donor)
+            });
+
+            if (!response.ok) {
+                throw new Error("Registration could not be completed. Please review your details and try again.");
+            }
+
+            form.reset();
+            message.textContent = "Thank you for registering. Your donor details have been saved.";
+            message.classList.add("success");
+        } catch (error) {
+            message.textContent = error.message || "We couldn't complete your registration. Please try again.";
+            message.classList.add("error");
+        }
+    });
+</script>
+</body>
+</html>
