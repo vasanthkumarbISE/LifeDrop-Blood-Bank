@@ -1,17 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-    color-scheme: light;
-    --ink: #1d2524;
-    --muted: #68716e;
-    --paper: #f8f6f3;
-    --white: #fff;
-    --line: #e8e4de;
-    --red: #b83545;
-    --red-dark: #922a38;
-    --red-soft: #f8e9e9;
-    --green: #49675c;
-    --shadow: 0 18px 55px rgba(38, 34, 29, .08);
+    color-scheme: dark;
+    --ink: #eef2f6;
+    --muted: #a4afbd;
+    --paper: #0b1017;
+    --white: #141c26;
+    --line: #293442;
+    --red: #e04b5c;
+    --red-dark: #c83a4d;
+    --red-soft: #351c26;
+    --green: #74b69e;
+    --shadow: 0 18px 55px rgba(0, 0, 0, .28);
     font-family: "DM Sans", "Segoe UI", sans-serif;
 }
 
@@ -241,3 +241,110 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+body { color: var(--ink); background: var(--paper); }
+.site-header { background: rgba(11,16,23,.94); border-bottom-color: #27313d; box-shadow: 0 5px 22px #0003; }
+.site-header .nav-link { color: #b5bfca; }
+.site-header .nav-link:hover, .site-header .nav-link.active { color: #ff8994; background: #351c26; }
+.nav-cta { color: #f5f7fa; background: #202b38; border: 1px solid #354354; }
+.nav-cta:hover { color: #fff; background: var(--red-dark); }
+.home-hero { background: radial-gradient(ellipse at 82% 46%, #572a343b, transparent 35%), linear-gradient(118deg, #0d141d 0%, #111923 58%, #1b2029 100%); }
+.hero-copy h1, .section-heading h2, .page-main > h1, .page-main h2 { color: #f0f3f6; }
+.hero-description { color: #b1bdc8; }
+.eyebrow { color: #ff9aa3; background: #17212c; border-color: #354251; }
+.eyebrow-dot { box-shadow: 0 0 0 4px #e04b5c30; }
+.button-quiet { color: #e4e9ef; background: #ffffff08; border-color: #43505d; }
+.button-quiet:hover { background: #ffffff16; }
+.hero-note, .section-intro, .medical-note { color: #aab5c1; }
+.hero-art::before { background: radial-gradient(circle, #633340a6 0, #302a35 44%, #1a202b 72%, transparent 73%); }
+.orbit { border-color: #d3aab233; }
+.blood-chip { color: #f5dfe2; background: #151e29; border-color: #3a4653; box-shadow: 0 11px 24px #0005; }
+.floating-note { color: #eef2f6; background: #151e29; border-color: #34414e; box-shadow: 0 14px 35px #0005; }
+.floating-note small { color: #a4afbd; }
+.hero-glow-one { background: #9c3346; opacity: .16; }
+.hero-glow-two { background: #365b5a; opacity: .2; }
+.hero-bottom-line { opacity: .8; }
+.promise-strip { background: #111821; border-bottom-color: #293442; }
+.promise-item { color: #d2d9e0; }
+.promise-divider { background: #303b48; }
+.section-kicker { color: #f07985; }
+.feature-card { color: #eef2f6; background: #141c26; border-color: #293442; box-shadow: 0 8px 26px #0002; }
+.feature-card:hover { border-color: #76505a; box-shadow: 0 18px 42px #0005; }
+.feature-card-primary { background: linear-gradient(145deg, #522632, #2a2029); border-color: #6a3541; }
+.feature-number { color: #a3aeba; }
+.feature-card h3 { color: #f1f3f6; }
+.feature-card p { color: #b0bbc7; }
+.feature-icon-light { color: #ff8994; background: #351c26; }
+.feature-link { color: #ff929c; }
+.feature-card-primary .feature-link { color: #ffb6bd; }
+.site-footer { color: #c6d0dc; background: #070b10; border-top: 1px solid #202a35; }
+.site-footer p, .footer-copy { color: #98a5b3; }
+.page-hero { background: radial-gradient(ellipse at 80% 25%, #4a2d384f, transparent 35%), linear-gradient(115deg, #111923, #1a2932); }
+.page-hero .eyebrow { color: #ffabb2; background: #ffffff08; border-color: #ffffff24; }
+.page-hero p { color: #b9c5d0; }
+.page-main .subtitle { color: #a4afbd; }
+.card, .page-main .card { color: #e9eef3; background: #141c26; border-color: #293442; box-shadow: 0 12px 32px #0003; }
+.btn-outline, .btn-secondary { color: #e4e9ef; background: #17212c; border-color: #374554; }
+.btn-outline:hover, .btn-secondary:hover { color: #ffc0c5; background: #351c26; border-color: #74434c; }
+.blood-card { color: #ff929c; background: #151e29; border-color: #303c49; }
+.blood-card:hover { color: #fff; background: var(--red-dark); }
+.page-main label, .login-card label { color: #d4dce4; }
+.page-main input, .page-main select, .login-card input { color: #eef2f6; background: #0e151e; border-color: #34414f; }
+.page-main input::placeholder, .login-card input::placeholder { color: #8593a1; }
+.page-main input:focus, .page-main select:focus, .login-card input:focus { border-color: #e06a78; outline-color: #e04b5c30; }
+.table-wrap { border-color: #2b3744; }
+.page-main table { color: #e7edf3; background: #141c26; }
+.page-main th, .page-main td { border-bottom-color: #283442; }
+.page-main th { color: #b4bfca; background: #1a2430; }
+.page-main tbody tr:hover { background: #1a2531; }
+.blood-badge { color: #ff9aa4; background: #351c26; }
+.empty-state { color: #a4afbd; }
+.table-heading p { color: #a4afbd; }
+.status-message.success { color: #a8dec5; background: #142a25; border-color: #285342; }
+.status-message.error { color: #ffb1b8; background: #321a22; border-color: #65303b; }
+.register-aside { color: #eef2f6; background: linear-gradient(145deg, #17222e, #111821); border: 1px solid #2d3946; }
+.register-aside h2 { color: #f2f4f7; }
+.register-aside p, .register-aside ul { color: #bdc8d3; }
+.register-aside li::before { color: #ff909a; }
+.stock-summary-card { background: #1a2430; border-color: #2d3946; }
+.stock-summary-card span { color: #a4afbd; }
+.stock-available { color: #a8dec5; background: #142a25; }
+.stock-low { color: #f4d294; background: #302719; }
+.stock-empty { color: #ffb1b8; background: #321a22; }
+.login-page { background: radial-gradient(ellipse at 15% 15%, #45242f, transparent 38%), radial-gradient(ellipse at 88% 85%, #1c3440, transparent 38%), #0b1017; }
+.login-card { color: #eef2f6; background: #141c26f2; border-color: #2b3744; box-shadow: 0 22px 65px #0008; }
+.login-card h2 { color: #f0f3f6; }
+.login-card .subtitle, .login-card footer { color: #a4afbd; }
+.login-card .error { color: #ffb1b8; background: #321a22; }
+.login-card .success { color: #a8dec5; background: #142a25; }
+
+.dashboard-page { color: #eef2f6; background: #0b1017; }
+.dashboard-page .sidebar { background: #101720; border-right: 1px solid #293442; }
+.dashboard-page .menu-label { color: #8794a2; }
+.dashboard-page .nav-link { color: #b7c1cc; }
+.dashboard-page .nav-link:hover, .dashboard-page .nav-link.active { background: #9d3042; color: #fff; }
+.dashboard-page .main { color: #e8edf2; }
+.dashboard-page .topbar h1, .dashboard-page .section-title { color: #eef2f6; }
+.dashboard-page .topbar p, .dashboard-page .locations-description { color: #a4afbd; }
+.dashboard-page .status, .dashboard-page .stat-card, .dashboard-page .panel { color: #e8edf2; background: #141c26; border-color: #293442; }
+.dashboard-page .status { color: #c6d0dc; }
+.dashboard-page .welcome { background: linear-gradient(115deg, #41242e, #28333d); border: 1px solid #55313a; box-shadow: 0 12px 30px #0004; }
+.dashboard-page .stat-label, .dashboard-page .stat-description { color: #a4afbd; }
+.dashboard-page .stat-number { color: #f0f3f6; }
+.dashboard-page .stat-icon { color: #ff9aa4; background: #351c26; }
+.dashboard-page .location-card { background: #18232e; border-color: #2d3b48; }
+.dashboard-page .location-name { color: #e9eef3; }
+.dashboard-page .location-count { color: #aab5c1; }
+.dashboard-page .blood-grid .blood-card { background: #201c27; border-color: #3a303c; }
+.dashboard-page .blood-type { color: #ff8e99; }
+.dashboard-page .units { color: #aab5c1; }
+.dashboard-page .available { color: #a8dec5; background: #142a25; }
+.dashboard-page .low-stock { color: #f4d294; background: #302719; }
+.dashboard-page .out-of-stock { color: #ffb1b8; background: #321a22; }
+.dashboard-page table { color: #e8edf2; }
+.dashboard-page th, .dashboard-page td { border-bottom-color: #293442; }
+.dashboard-page th { color: #aeb9c4; background: #1a2430; }
+.dashboard-page tbody tr:hover { background: #1a2531; }
+.dashboard-page .empty, .dashboard-page footer { color: #99a6b4; }
+.dashboard-page .action { color: #ff9aa4; background: #351c26; border-color: #61303a; }
+.dashboard-page .action:hover { color: #fff; background: var(--red-dark); }
