@@ -1,5 +1,7 @@
 package blood_bank;
 
+import blood_bank.entity.BloodStock;
+import blood_bank.repository.BloodStockRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.context.WebApplicationContext;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup;
@@ -25,6 +28,12 @@ class BloodBankApplicationTests {
 
 	@Autowired
 	private WebApplicationContext applicationContext;
+
+	@Autowired
+	private BloodStockRepository bloodStockRepository;
+
+	@Autowired
+	private BloodStockInitializer bloodStockInitializer;
 
 	private MockMvc mockMvc;
 
@@ -58,5 +67,26 @@ class BloodBankApplicationTests {
 		mockMvc.perform(get("/css/lifedrop.css"))
 				.andExpect(status().isOk())
 				.andExpect(content().string(containsString(".home-hero")));
+	}
+
+	@Test
+	void bloodStockDropdownContainsAllBloodGroups() throws Exception {
+		mockMvc.perform(get("/blood-stock"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(containsString("<option value=\"A+\">A+</option>")))
+				.andExpect(content().string(containsString("<option value=\"O-\">O-</option>")));
+	}
+
+	@Test
+	void initializesAllBloodGroupsWithoutResettingExistingStock() {
+		assertEquals(8, bloodStockRepository.count());
+
+		BloodStock aPositive = bloodStockRepository.findById("A+").orElseThrow();
+		aPositive.setUnitsAvailable(7);
+		bloodStockRepository.save(aPositive);
+
+		bloodStockInitializer.run();
+
+		assertEquals(7, bloodStockRepository.findById("A+").orElseThrow().getUnitsAvailable());
 	}
 }
