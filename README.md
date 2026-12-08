@@ -1,5 +1,9 @@
 # 🩸 LifeDrop – Blood Bank Management System
 
+**Live Demo:** [Open LifeDrop](https://lifedrop-blood-bank-production.up.railway.app/)
+
+The full Spring Boot application and its database-backed features are hosted on Railway.
+
 A web-based Blood Bank Management System developed using Java, Spring Boot, and MySQL. The application helps manage donors, blood stock, blood groups, and blood bank information.
 
 ## 📌 Project Overview
