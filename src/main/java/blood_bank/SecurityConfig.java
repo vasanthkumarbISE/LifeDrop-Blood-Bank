@@ -1,6 +1,7 @@
 
 package blood_bank;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -24,10 +25,12 @@ public class SecurityConfig {
     // Create the admin account
     @Bean
     public UserDetailsService userDetailsService(
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            @Value("${app.admin.username}") String adminUsername,
+            @Value("${app.admin.password}") String adminPassword) {
 
-        UserDetails admin = User.withUsername("vasanth")
-                .password(passwordEncoder.encode("vasanth@009"))
+        UserDetails admin = User.withUsername(adminUsername)
+                .password(passwordEncoder.encode(adminPassword))
                 .roles("ADMIN")
                 .build();
 

@@ -57,7 +57,7 @@ Alternatively, download the ZIP file from GitHub and extract it.
 Open Command Prompt or PowerShell and navigate to the project directory containing `pom.xml`.
 
 ```powershell
-cd "C:\Users\Vasanth Kumar\Downloads\blood-bank\blood-bank"
+cd "LifeDrop-Blood-Bank"
 ```
 
 Check the project files:
@@ -73,25 +73,23 @@ Open MySQL Workbench or the MySQL command-line client.
 Create the database if it does not already exist:
 
 ```sql
-CREATE DATABASE blood_bank_db;
+CREATE DATABASE blood_bank;
 ```
 
-Use the database name configured in your application.
+The default database name is `blood_bank`.
 
 ### Step 4: Configure Database Connection
 
-Open `src/main/resources/application.properties` and check the following settings:
+Set these environment variables in the terminal before starting the application. Do not put real passwords in `application.properties` or commit them to GitHub.
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/blood_bank_db
-spring.datasource.username=root
-spring.datasource.password=YOUR_MYSQL_PASSWORD
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+```powershell
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "your-mysql-password"
+$env:ADMIN_USERNAME = "your-admin-username"
+$env:ADMIN_PASSWORD = "choose-a-strong-password"
 ```
 
-Replace `YOUR_MYSQL_PASSWORD` with your MySQL password. Keep existing settings that your project requires, and do not upload real credentials to GitHub.
+For local development, the app defaults to MySQL at `localhost:3306`; use `MYSQLHOST`, `MYSQLPORT`, and `MYSQLDATABASE` to override the connection details.
 
 ## ▶️ How to Run the Project
 
@@ -182,6 +180,16 @@ The actual tables and columns depend on your database schema and entity classes.
 **Database tables are missing**
 - Check the entity mappings and database configuration.
 - Back up existing data before changing database settings.
+
+## Deploy on Railway
+
+1. In Railway, create a project from the existing GitHub repository and select the `main` branch. Railway detects the root `Dockerfile` and builds the app.
+2. Add a MySQL database service to the Railway project.
+3. In the application service variables, reference the database service's `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, and `MYSQLPASSWORD` variables. For a database service named `MySQL`, use references such as `${{MySQL.MYSQLHOST}}`.
+4. Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in the application service variables. Use a unique username and strong password; never commit them.
+5. Generate a public domain for the application service. New commits pushed to `main` will redeploy the app.
+
+The app listens on Railway's `PORT`. Hibernate creates or updates the tables at startup. Check Railway's pricing and usage limits for always-on hosting.
 
 ## 🚀 Future Enhancements
 
