@@ -1,5 +1,7 @@
 # 🩸 LifeDrop – Blood Bank Management System
 
+[![CI](https://github.com/vasanthkumarbISE/LifeDrop-Blood-Bank/actions/workflows/ci.yml/badge.svg)](https://github.com/vasanthkumarbISE/LifeDrop-Blood-Bank/actions/workflows/ci.yml)
+
 **Live Demo:** [Open LifeDrop](https://lifedrop-blood-bank-production.up.railway.app/)
 
 The full Spring Boot application and its database-backed features are hosted on Railway.
